@@ -1011,6 +1011,9 @@
 	.fw-grid.fw-grid-collapse,.fw-grid.fw-grid-collapse-1{grid-template-columns:1fr!important}
 	.fw-grid.fw-grid-collapse > *,.fw-grid.fw-grid-collapse-1 > *{grid-column:auto!important;grid-row:auto!important} /* spans + row placement reset when the grid stacks */
 	.fw-flex.fw-collapse > *{flex-basis:100%!important;max-width:100%!important;width:100%!important}
+	/* In a COLUMN flex the basis is the item's HEIGHT: 100% there threw away every child's own height
+	   (a 460px marquee window grew to its 2700px strip). Columns already stack: keep only the width. */
+	.fw-flex.fw-collapse.fw-flex-column > *,.fw-flex.fw-collapse.fw-flex-column-reverse > *{flex-basis:auto!important}
 }
 @media (min-width:768px){
 	.fw-flex-md-row{flex-direction:row!important}
